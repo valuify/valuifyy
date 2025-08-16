@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexio | Money Mastery for Gen Z</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@700&family=Inter:wght@400;500&display=swap">
+  <style>
+    /* ===== GLOBAL STYLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #0a0a0a;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    section {
+      padding: 6rem 0;
+      position: relative;
+    }
+    
+    .section-heading {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      background: linear-gradient(90deg, #ff00e6, #00f0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .subheading {
+      text-align: center;
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff00e6, #00f0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .main-nav {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .main-nav a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    
+    .main-nav a:hover {
+      color: #00f0ff;
+    }
+    
+    .main-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #00f0ff;
+      transition: width 0.3s;
+    }
+    
+    .main-nav a:hover::after {
+      width: 100%;
+    }
+    
+    .cta-link {
+      background: rgba(0,240,255,0.1);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      border: 1px solid rgba(0,240,255,0.3);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 50%, rgba(162,0,255,0.1) 0%, rgba(0,0,0,0) 70%);
+    }
+    
+    .hero-headline {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff00e6, #00f0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+    
+    .hero-subhead {
+      font-size: 1.5rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+    
+    .hero-cta {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: rgba(0,240,255,0.1);
+      border: 1px solid rgba(0,240,255,0.4);
+      border-radius: 50px;
+      color: #00f0ff;
+      font-weight: 500;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(0,240,255,0.3);
+    }
+    
+    .hero-cta:hover {
+      box-shadow: 0 0 30px rgba(0,240,255,0.6);
+      transform: translateY(-3px);
+    }
+
+    /* ===== PROBLEM SECTION ===== */
+    #problem {
+      background-color: #0f0f0f;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .problem-text {
+      font-size: 1.3rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 5rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+    
+    .problem-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    
+    .problem-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      transition: all 0.3s;
+    }
+    
+    .problem-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(0,240,255,0.4);
+    }
+    
+    .problem-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .problem-card h3 {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #00f0ff;
+    }
+
+    /* ===== SOLUTION SECTION ===== */
+    #solution {
+      background-color: #0a0a0a;
+    }
+    
+    .solution-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    
+    .feature-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      transition: all 0.3s;
+    }
+    
+    .feature-card:hover {
+      border-color: rgba(0,240,255,0.4);
+      transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00f0ff;
+      background: rgba(0,240,255,0.1);
+      border-radius: 50%;
+      font-size: 2rem;
+    }
+
+    /* ===== HOW IT WORKS SECTION ===== */
+    #how-it-works {
+      background-color: #0a0a0a;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .steps-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 30%;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: rgba(0,240,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00f0ff;
+      margin-bottom: 1.5rem;
+      border: 2px solid rgba(0,240,255,0.3);
+    }
+    
+    .step-content {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .step-content:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,240,255,0.4);
+      box-shadow: 0 10px 20px rgba(0,240,255,0.1);
+    }
+    
+    .step h3 {
+      font-family: 'Clash Display', sans-serif;
+      color: #00f0ff;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    
+    .step p {
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+    
+    .step-connector {
+      position: absolute;
+      top: 30px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff00e6, #00f0ff);
+      margin: 0 15%;
+      z-index: 1;
+    }
+
+    /* ===== MARKET SECTION ===== */
+    #market {
+      background-color: #0f0f0f;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    
+    .stat-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,240,255,0.4);
+    }
+    
+    .stat-number {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #00f0ff;
+    }
+
+    /* ===== SPENDING GRAPH ===== */
+    .chart-container {
+      background: rgba(255,255,255,0.03);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid rgba(255,255,255,0.1);
+      overflow: hidden;
+    }
+    
+    .chart-title {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      color: #00f0ff;
+    }
+    
+    .chart-legend {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .chart-legend span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .chart-legend span::before {
+      content: "";
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    
+    .chart-legend span:nth-child(1)::before { background: #ff00e6; }
+    .chart-legend span:nth-child(2)::before { background: #a200ff; }
+    .chart-legend span:nth-child(3)::before { background: #00f0ff; }
+    .chart-legend span:nth-child(4)::before { background: #00ff88; }
+    
+    .bar-chart {
+      display: flex;
+      height: 300px;
+      align-items: flex-end;
+      gap: 2rem;
+      justify-content: center;
+      padding-top: 2rem;
+      position: relative;
+      min-height: 300px;
+    }
+    
+    .bar-chart::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255,255,255,0.2);
+    }
+    
+    .bar {
+      width: 80px;
+      border-radius: 8px 8px 0 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+    }
+    
+    .bar-fill {
+      width: 100%;
+      border-radius: 8px 8px 0 0;
+      animation: grow 1s ease-out forwards;
+      transform-origin: bottom;
+      min-height: 10px;
+    }
+    
+    .bar-label {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    
+    .bar-value {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    
+    /* Bar colors and heights */
+    .bar:nth-child(1) .bar-fill {
+      background: #ff00e6;
+      height: 65%;
+      animation-delay: 0.1s;
+    }
+    
+    .bar:nth-child(2) .bar-fill {
+      background: #a200ff;
+      height: 45%;
+      animation-delay: 0.3s;
+    }
+    
+    .bar:nth-child(3) .bar-fill {
+      background: #00f0ff;
+      height: 40%;
+      animation-delay: 0.5s;
+    }
+    
+    .bar:nth-child(4) .bar-fill {
+      background: #00ff88;
+      height: 20%;
+      animation-delay: 0.7s;
+    }
+    
+    @keyframes grow {
+      from { transform: scaleY(0); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* ===== WAITLIST SECTION ===== */
+    #waitlist {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%);
+      text-align: center;
+    }
+    
+    .waitlist-form {
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      text-align: center;
+    }
+    
+    .input-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .input-group input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .input-group input:focus {
+      outline: none;
+      border-color: #00f0ff;
+      box-shadow: 0 0 0 3px rgba(0,240,255,0.2);
+    }
+    
+    .input-group button {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #ff00e6, #a200ff);
+      color: white;
+      border: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .input-group button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(162,0,255,0.4);
+    }
+    
+    .form-note {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      text-align: center;
+      width: 100%;
+      display: block;
+      margin-top: 1rem;
+    }
+    
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .perk-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    
+    .perk-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,240,255,0.4);
+    }
+    
+    .perk-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #00f0ff;
+    }
+    
+    .perk-card h3 {
+      font-family: 'Clash Display', sans-serif;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ===== RESPONSIVE STYLES ===== */
+    @media (max-width: 768px) {
+      .hero-headline {
+        font-size: 3rem;
+      }
+      
+      .problem-cards,
+      .solution-features,
+      .stats-grid,
+      .perks-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .main-nav {
+        gap: 1rem;
+      }
+      
+      .steps-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 4rem;
+      }
+      
+      .step {
+        width: 100%;
+        max-width: 350px;
+      }
+      
+      .step-connector {
+        display: none;
+      }
+      
+      .step::after {
+        content: "";
+        position: absolute;
+        bottom: -2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 2rem;
+        background: linear-gradient(to bottom, #ff00e6, #00f0ff);
+      }
+      
+      .step:last-child::after {
+        display: none;
+      }
+      
+      .bar {
+        width: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="logo">Valuifyy</div>
+      <nav class="main-nav">
+        <a href="#problem">The Problem</a>
+        <a href="#solution">Our Solution</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#market">Market</a>
+        <a href="#waitlist" class="cta-link">Join Waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-headline">Money in Your Control, Dreams in Your Reach</h1>
+      <p class="hero-subhead">Turn your pocket money into power — save, plan, and get what you want.</p>
+      <a href="#waitlist" class="hero-cta">Start Free (No Card Needed)</a>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section id="problem">
+    <div class="container">
+      <h2 class="section-heading">We Get It — It's Not Easy</h2>
+      <p class="problem-text">
+        Most teens have pocket money or small allowances, but it disappears faster than you can say "weekend". 
+        No one teaches us how to make it grow, how to plan for big goals, or how to resist that one coffee too many.
+      </p>
+      
+      <div class="problem-cards">
+        <div class="problem-card">
+          <div class="problem-icon">💸</div>
+          <h3>Money Vanishes</h3>
+          <p>One minute it's there, next minute - poof! Where'd it all go?</p>
+        </div>
+        
+        <div class="problem-card">
+          <div class="problem-icon">🤷</div>
+          <h3>Zero Guidance</h3>
+          <p>School teaches algebra but not how to budget for sneakers.</p>
+        </div>
+        
+        <div class="problem-card">
+          <div class="problem-icon">😩</div>
+          <h3>FOMO Wins</h3>
+          <p>That "quick" food delivery adds up way faster than you'd think.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Section -->
+  <section id="solution">
+    <div class="container">
+      <h2 class="section-heading">Meet the App That Works Like Your Money Buddy</h2>
+      <p class="subheading">With Gen Z-style features that make managing money actually enjoyable</p>
+      
+      <div class="solution-features">
+        <div class="feature-card">
+          <div class="feature-icon">🎮</div>
+          <h3>Gamified Saving</h3>
+          <p>Level up your savings with challenges and rewards that feel like a game</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">👯</div>
+          <h3>Social Money Crew</h3>
+          <p>Start saving circles with friends where everyone contributes and wins together</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>1-Tap Spending Logs</h3>
+          <p>Track purchases in seconds with memes as receipt categories</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>Vibe Checks</h3>
+          <p>Daily notifications that roast or hype your spending choices</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works">
+    <div class="container">
+      <h2 class="section-heading">How It Works</h2>
+      <p class="subheading">Three simple steps to financial confidence</p>
+      
+      <div class="steps-container">
+        <!-- Step 1 -->
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Set Your Goal</h3>
+            <p>Whether it's the next iPhone or your dream trip, name it.</p>
+          </div>
+        </div>
+        
+        <!-- Connector Line -->
+        <div class="step-connector"></div>
+        
+        <!-- Step 2 -->
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Track Your Flow</h3>
+            <p>See where your money's going, and where you can save.</p>
+          </div>
+        </div>
+        
+        <!-- Connector Line -->
+        <div class="step-connector"></div>
+        
+        <!-- Step 3 -->
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Get There Faster</h3>
+            <p>Watch your savings grow, step by step.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Section -->
+  <section id="market">
+    <div class="container">
+      <h2 class="section-heading">A Generation Ready to Save</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">42M+</div>
+          <div class="stat-desc">Indian teens under 18 receive regular pocket money</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-number">78%</div>
+          <div class="stat-desc">struggle to save consistently each month</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-number">₹220B</div>
+          <div class="stat-desc">in unplanned spending by teens annually</div>
+        </div>
+      </div>
+      
+      <div class="chart-container">
+        <h3 class="chart-title">Where Teen Spending Goes</h3>
+        <div class="chart-legend">
+          <span>Food</span>
+          <span>Entertainment</span>
+          <span>Shopping</span>
+          <span>Other</span>
+        </div>
+        <div class="bar-chart">
+          <div class="bar">
+            <div class="bar-value">35%</div>
+            <div class="bar-fill"></div>
+            <div class="bar-label">Food</div>
+          </div>
+          <div class="bar">
+            <div class="bar-value">25%</div>
+            <div class="bar-fill"></div>
+            <div class="bar-label">Entertainment</div>
+          </div>
+          <div class="bar">
+            <div class="bar-value">20%</div>
+            <div class="bar-fill"></div>
+            <div class="bar-label">Shopping</div>
+          </div>
+          <div class="bar">
+            <div class="bar-value">20%</div>
+            <div class="bar-fill"></div>
+            <div class="bar-label">Other</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Waitlist Section -->
+<section id="waitlist">
+    <div class="container">
+      <h2 class="section-heading">Be the First to Try It</h2>
+      <p class="subheading">Early users get exclusive features & perks</p>
+      
+      <form action="https://formsubmit.co/valuifyy@gmail.com" method="POST" class="waitlist-form">
+        <!-- FormSubmit Configuration -->
+        <input type="hidden" name="_subject" value="New Nexio Waitlist Submission!">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://yourwebsite.com/thank-you.html"> <!-- Replace with your thank you page -->
+        <input type="hidden" name="_captcha" value="false">
+        
+        <!-- Email Input -->
+        <div class="input-group">
+          <input type="email" name="email" placeholder="Your best email" required>
+          <button type="submit">Join Waitlist</button>
+        </div>
+        <p class="form-note">We respect your privacy. No spam, ever.</p>
+      </form>
+      
+      <div class="perks-grid">
+        <!-- Your existing perks grid content -->
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Form submission handler
+    document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      // Here you would typically send to a server
+      console.log('Email submitted:', email);
+      alert('Thanks for joining! We\'ll be in touch soon.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
